@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دلالنا · Dllalna</title>
+<link rel="icon" href="icon-512.png">
+<link rel="stylesheet" href="assets/base.css">
+<!-- dllalna.com, design A «ليل وذهب» (owner-chosen 2026-11-28): the app's own home — charcoal stage, the tower mark rising
+     behind, gold in El Messiri, real screens of the app. -->
+<style>
+  :root { --bg: #1f1e1c; --bg2: #2a2824; --gold: #c9a45e; --gold-l: #ecd7a4; --ink: #f6eedc; --mut: #b9ae97; --ivory: #f4efe6; }
+  body { background: var(--bg); color: var(--ink); }
+  .g { background: linear-gradient(180deg, #f3dfae, #c39a52); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header { position: absolute; inset-inline: 0; top: 0; z-index: 5; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { height: 52px; } .brand b { font-family: "El Messiri", "Plex Ar", "Segoe UI", sans-serif; font-size: 26px; line-height: 1; } .brand small { display: block; letter-spacing: .35em; font-size: 11px; color: var(--gold); margin-top: 4px; }
+  nav a { text-decoration: none; color: var(--mut); margin-inline-start: 26px; font-size: 15px; } nav a:hover { color: var(--gold-l); }
+  nav .lang { border: 1px solid rgba(201,164,94,.5); border-radius: 99px; padding: 5px 12px; color: var(--gold-l); }
+  .hero { position: relative; overflow: hidden; padding: 150px 0 90px; background: radial-gradient(80% 70% at 75% 35%, #3a362f 0%, var(--bg) 60%); }
+  .ghost { position: absolute; left: -60px; top: 40px; height: 120%; opacity: .07; filter: grayscale(1) brightness(2); pointer-events: none; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 30px; position: relative; }
+  .kick { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 15px; letter-spacing: .02em; }
+  .kick::before { content: ""; width: 34px; height: 1.5px; background: var(--gold); }
+  h1 { font-family: "El Messiri", "Plex Ar", "Segoe UI", sans-serif; font-weight: 700; font-size: 70px; line-height: 1.25; margin: 14px 0 18px; }
+  .lead { font-size: 19px; line-height: 1.9; color: var(--mut); max-width: 520px; margin: 0; }
+  .ctas { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 16px; padding: 14px 24px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .btn.gold { background: linear-gradient(180deg, #ecd39a, #c79f58); color: #1f1e1c; box-shadow: 0 10px 30px rgba(201,164,94,.25); }
+  .btn.line { border: 1px solid rgba(201,164,94,.55); color: var(--gold-l); }
+  .phones { position: relative; height: 600px; }
+  .phones .phone:nth-child(1) { position: absolute; left: 40px; top: 30px; transform: rotate(-6deg); width: 240px; opacity: .92; }
+  .phones .phone:nth-child(2) { position: absolute; left: 190px; top: 0; transform: rotate(4deg); width: 270px; }
+  .trust { border-block: 1px solid rgba(201,164,94,.18); background: var(--bg2); }
+  .trust .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 26px; text-align: center; }
+  .trust b { display: block; font-family: "El Messiri", "Plex Ar", "Segoe UI", sans-serif; font-size: 30px; } .trust span { color: var(--mut); font-size: 14px; }
+  section.sv { padding: 100px 0; }
+  .h2 { font-family: "El Messiri", "Plex Ar", "Segoe UI", sans-serif; font-size: 44px; margin: 0 0 10px; } .sub { color: var(--mut); font-size: 17px; margin: 0 0 50px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: linear-gradient(180deg, #2e2b27, #24221f); border: 1px solid rgba(201,164,94,.2); border-radius: 28px; padding: 26px 26px 0; overflow: hidden; }
+  .card h3 { font-family: "El Messiri", "Plex Ar", "Segoe UI", sans-serif; font-size: 28px; margin: 0 0 6px; color: var(--gold-l); } .card p { color: var(--mut); line-height: 1.85; margin: 0 0 22px; font-size: 15.5px; min-height: 86px; }
+  .card .phone { width: 210px; margin: 0 auto -150px; transform: none; box-shadow: 0 -10px 40px rgba(0,0,0,.35), 0 0 0 1.5px rgba(231,207,148,.3); }
+  .card .crop { height: 330px; overflow: hidden; }
+  .steps { background: var(--ivory); color: #232323; padding: 90px 0; }
+  .steps .h2 { color: #232323; } .steps .sub { color: #6f6a60; }
+  .st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .st div { background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 10px 30px rgba(35,35,35,.06); border: 1px solid #ece4d3; }
+  .st i { font-style: normal; font-family: "El Messiri", "Plex Ar", "Segoe UI", sans-serif; font-size: 46px; color: #c9a45e; line-height: 1; } .st b { display: block; font-size: 20px; margin: 10px 0 6px; } .st p { margin: 0; color: #6f6a60; line-height: 1.85; }
+  .dl { padding: 90px 0; text-align: center; background: radial-gradient(60% 80% at 50% 0%, #3a362f, var(--bg) 70%); }
+  .dl img { height: 150px; margin: 0 auto 18px; }
+  footer { background: #171614; color: #8f8777; font-size: 14px; padding: 30px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; } footer a { color: #cdb27a; text-decoration: none; margin-inline-start: 18px; }
+  @media (max-width: 860px) {
+    nav a:not(.lang) { display: none; }
+    .hero { padding: 120px 0 40px; } .hero .wrap { grid-template-columns: 1fr; } h1 { font-size: 44px; } .lead { font-size: 17px; }
+    .phones { height: 470px; } .phones .phone:nth-child(1) { left: auto; right: 10%; width: 180px; } .phones .phone:nth-child(2) { left: 8%; width: 205px; }
+    .trust .wrap { grid-template-columns: 1fr 1fr; gap: 18px; } .cards, .st { grid-template-columns: 1fr; } .h2 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#"><img src="assets/logo.png" alt=""><span><b class="g">دلالنا</b><small>DLLALNA</small></span></a>
+  <nav><a href="#sv">الخدمات</a><a href="#how">كيف يعمل</a><a href="#dl">التطبيق</a><a href="mailto:info@dllalna.com">تواصل</a></nav>
+</div></header>
+
+<section class="hero">
+  <img class="ghost" src="assets/logo.png" alt="">
+  <div class="wrap">
+    <div>
+      <span class="kick">تطبيق عقاري من شركة دلالنا العقارية</span>
+      <h1>اعرف <span class="g">القيمة الحقيقية</span><br>قبل أن تقرّر</h1>
+      <p class="lead">ثمّن أرضك أو فيلتك أو شقتك في دقيقة من صفقات البيع المسجلة لدى وزارة العدل، واطلب عقارك من وسطاء مرخّصين يتنافسون على عرضه لك.</p>
+      <div class="ctas"><a class="btn gold" href="#dl">قريباً على Google Play</a><a class="btn line" href="#sv">اكتشف الخدمات</a></div>
+    </div>
+    <div class="phones"><div class="phone"><img src="assets/screens/30-request-home.png" alt=""></div><div class="phone"><img src="assets/screens/00-home.png" alt="شاشة دلالنا الرئيسية"></div></div>
+  </div>
+</section>
+
+<div class="trust"><div class="wrap">
+  <div><b class="g">50 ألف+</b><span>صفقة بيع مسجلة</span></div>
+  <div><b class="g">GIS قطر</b><span>بيانات القسيمة الرسمية</span></div>
+  <div><b class="g">مثمّن مرخّص</b><span>يعتمد التقرير ويختمه</span></div>
+  <div><b class="g">وسطاء مرخّصون</b><span>مطابَقون مع سجل الوسطاء</span></div>
+</div></div>
+
+<section class="sv" id="sv"><div class="wrap">
+  <h2 class="h2">كل ما تحتاجه <span class="g">قبل القرار</span></h2>
+  <p class="sub">ثلاث خدمات في تطبيق واحد، بالعربي والإنجليزي.</p>
+  <div class="cards">
+    <div class="card"><h3>تثمين</h3><p>القيمة السوقية مع درجة الأدلة، والصفقات المشابهة، والمعروض، والإيجار والعائد، وتقرير مختصر أو تفصيلي أو معتمد.</p><div class="crop"><div class="phone"><img src="assets/screens/15-working.png" alt=""></div></div></div>
+    <div class="card"><h3>طلب عقار</h3><p>اكتب ما تبحث عنه مرة واحدة؛ تصلك عروض من وسطاء مرخّصين في مناطقك، تقارنها وتحادثهم وتحجز المعاينة.</p><div class="crop"><div class="phone"><img src="assets/screens/36-offers.png" alt=""></div></div></div>
+    <div class="card"><h3>اسأل الخبير</h3><p>اسأل عن أي منطقة في قطر؛ يجيبك الخبير من الصفقات وعقود الإيجار الموثّقة، بالأرقام ومصادرها.</p><div class="crop"><div class="phone"><img src="assets/screens/52-expert-answer.png" alt=""></div></div></div>
+  </div>
+</div></section>
+
+<section class="steps" id="how"><div class="wrap">
+  <h2 class="h2">كيف يعمل</h2><p class="sub">من رقم القسيمة إلى القرار في ثلاث خطوات.</p>
+  <div class="st">
+    <div><i>١</i><b>أدخل العقار</b><p>برقم القسيمة أو العنوان الوطني أو المنطقة، فنقرأ بياناته الرسمية من GIS قطر.</p></div>
+    <div><i>٢</i><b>نحلّل السوق</b><p>نقارن بصفقات البيع المسجلة والمعروض الحالي، ونعطيك القيمة ودرجة الثقة فيها.</p></div>
+    <div><i>٣</i><b>قرّر بثقة</b><p>نزّل تقريرك، أو اطلب تقريراً معتمداً بختم مثمّن مرخّص، أو اطلب عقاراً مثله من الوسطاء.</p></div>
+  </div>
+</div></section>
+
+<section class="dl" id="dl"><div class="wrap">
+  <img src="assets/logo.png" alt="دلالنا">
+  <h2 class="h2">قريباً على <span class="g">Google Play</span></h2>
+  <p class="sub" style="margin-bottom:0">ثم على App Store والويب.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 شركة دلالنا العقارية · سجل تجاري 123233 · الدوحة، قطر</span>
+  <span><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="delete-account.html">حذف الحساب</a><a href="mailto:info@dllalna.com">info@dllalna.com</a></span>
+</div></footer>
+</body>
+</html>
