@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دلالنا · Dllalna</title>
+<title>دلالنا · Dllalna — ثمّن عقارك في دقيقة</title>
+<meta name="description" content="ثمّن أرضك أو فيلتك أو شقتك في قطر في دقيقة من صفقات البيع المسجلة، مع درجة الأدلة، واطلب عقارك من وسطاء مرخّصين. تطبيق من شركة دلالنا العقارية.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dllalna.com/"><meta property="og:site_name" content="دلالنا Dllalna">
+<meta property="og:title" content="دلالنا — اعرف القيمة الحقيقية قبل أن تقرّر">
+<meta property="og:description" content="ثمّن عقارك في قطر في دقيقة، واطلب عقارك من وسطاء مرخّصين.">
+<meta property="og:image" content="https://dllalna.com/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ar" href="https://dllalna.com/"><link rel="alternate" hreflang="en" href="https://dllalna.com/en/">
 <link rel="icon" href="icon-512.png">
 <link rel="stylesheet" href="assets/base.css">
 <!-- dllalna.com, design A «ليل وذهب» (owner-chosen 2026-11-28): the app's own home — charcoal stage, the tower mark rising
@@ -30,8 +37,10 @@
   .btn.gold { background: linear-gradient(180deg, #ecd39a, #c79f58); color: #1f1e1c; box-shadow: 0 10px 30px rgba(201,164,94,.25); }
   .btn.line { border: 1px solid rgba(201,164,94,.55); color: var(--gold-l); }
   .phones { position: relative; height: 600px; }
-  .phones .phone:nth-child(1) { position: absolute; left: 40px; top: 30px; transform: rotate(-6deg); width: 240px; opacity: .92; }
-  .phones .phone:nth-child(2) { position: absolute; left: 190px; top: 0; transform: rotate(4deg); width: 270px; }
+  /* upright and larger, from copies shrunk beforehand to twice their size here (owner 2026-11-29: blurry on a large screen) */
+  .phones .phone:nth-child(1) { position: absolute; left: 0; top: 60px; width: 270px; opacity: .9; }
+  .phones .phone:nth-child(2) { position: absolute; left: 190px; top: 0; width: 300px; }
+  .phone img { image-rendering: auto; }
   .trust { border-block: 1px solid rgba(201,164,94,.18); background: var(--bg2); }
   .trust .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 26px; text-align: center; }
   .trust b { display: block; font-family: "El Messiri", "Plex Ar", "Segoe UI", sans-serif; font-size: 30px; } .trust span { color: var(--mut); font-size: 14px; }
@@ -40,13 +49,14 @@
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .card { background: linear-gradient(180deg, #2e2b27, #24221f); border: 1px solid rgba(201,164,94,.2); border-radius: 28px; padding: 26px 26px 0; overflow: hidden; }
   .card h3 { font-family: "El Messiri", "Plex Ar", "Segoe UI", sans-serif; font-size: 28px; margin: 0 0 6px; color: var(--gold-l); } .card p { color: var(--mut); line-height: 1.85; margin: 0 0 22px; font-size: 15.5px; min-height: 86px; }
-  .card .phone { width: 210px; margin: 0 auto -150px; transform: none; box-shadow: 0 -10px 40px rgba(0,0,0,.35), 0 0 0 1.5px rgba(231,207,148,.3); }
-  .card .crop { height: 330px; overflow: hidden; }
+  .card .shot { display: block; width: 290px; max-width: 100%; margin: 0 auto; border-radius: 26px 26px 0 0; border: 6px solid #0c0c0d; border-bottom: 0;
+    box-shadow: 0 -10px 40px rgba(0,0,0,.35), 0 0 0 1.5px rgba(231,207,148,.3); }
+  .card .crop { height: 400px; overflow: hidden; }
   .steps { background: var(--ivory); color: #232323; padding: 90px 0; }
   .steps .h2 { color: #232323; } .steps .sub { color: #6f6a60; }
   .st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .st div { background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 10px 30px rgba(35,35,35,.06); border: 1px solid #ece4d3; }
-  .st i { font-style: normal; font-family: "El Messiri", "Plex Ar", "Segoe UI", sans-serif; font-size: 46px; color: #c9a45e; line-height: 1; } .st b { display: block; font-size: 20px; margin: 10px 0 6px; } .st p { margin: 0; color: #6f6a60; line-height: 1.85; }
+  .st i { font-style: normal; font-family: "Plex Ar", "Segoe UI", sans-serif; font-weight: 700; font-size: 46px; color: #c9a45e; line-height: 1; } .st b { display: block; font-size: 20px; margin: 10px 0 6px; } .st p { margin: 0; color: #6f6a60; line-height: 1.85; }
   .dl { padding: 90px 0; text-align: center; background: radial-gradient(60% 80% at 50% 0%, #3a362f, var(--bg) 70%); }
   .dl img { height: 150px; margin: 0 auto 18px; }
   footer { background: #171614; color: #8f8777; font-size: 14px; padding: 30px 0; }
@@ -54,7 +64,8 @@
   @media (max-width: 860px) {
     nav a:not(.lang) { display: none; }
     .hero { padding: 120px 0 40px; } .hero .wrap { grid-template-columns: 1fr; } h1 { font-size: 44px; } .lead { font-size: 17px; }
-    .phones { height: 470px; } .phones .phone:nth-child(1) { left: auto; right: 10%; width: 180px; } .phones .phone:nth-child(2) { left: 8%; width: 205px; }
+    .phones { height: 470px; } .phones .phone:nth-child(1) { left: auto; right: 6%; top: 40px; width: 190px; } .phones .phone:nth-child(2) { left: 6%; width: 215px; }
+    .card .crop { height: 360px; }
     .trust .wrap { grid-template-columns: 1fr 1fr; gap: 18px; } .cards, .st { grid-template-columns: 1fr; } .h2 { font-size: 34px; }
   }
 </style>
@@ -62,7 +73,7 @@
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="#"><img src="assets/logo.png" alt=""><span><b class="g">دلالنا</b><small>DLLALNA</small></span></a>
-  <nav><a href="#sv">الخدمات</a><a href="#how">كيف يعمل</a><a href="#dl">التطبيق</a><a href="mailto:info@dllalna.com">تواصل</a></nav>
+  <nav><a href="#sv">الخدمات</a><a href="#how">كيف يعمل</a><a href="#dl">التطبيق</a><a href="mailto:info@dllalna.com">تواصل</a><a class="lang" href="en/" hreflang="en" lang="en">English</a></nav>
 </div></header>
 
 <section class="hero">
@@ -74,14 +85,14 @@
       <p class="lead">ثمّن أرضك أو فيلتك أو شقتك في دقيقة من صفقات البيع المسجلة لدى وزارة العدل، واطلب عقارك من وسطاء مرخّصين يتنافسون على عرضه لك.</p>
       <div class="ctas"><a class="btn gold" href="#dl">قريباً على Google Play</a><a class="btn line" href="#sv">اكتشف الخدمات</a></div>
     </div>
-    <div class="phones"><div class="phone"><img src="assets/screens/30-request-home.png" alt=""></div><div class="phone"><img src="assets/screens/00-home.png" alt="شاشة دلالنا الرئيسية"></div></div>
+    <div class="phones"><div class="phone"><img src="assets/screens/request-home.webp" width="720" height="1558" alt=""></div><div class="phone"><img src="assets/screens/home.webp" width="720" height="1558" alt="شاشة دلالنا الرئيسية"></div></div>
   </div>
 </section>
 
 <div class="trust"><div class="wrap">
   <div><b class="g">50 ألف+</b><span>صفقة بيع مسجلة</span></div>
   <div><b class="g">GIS قطر</b><span>بيانات القسيمة الرسمية</span></div>
-  <div><b class="g">مثمّن مرخّص</b><span>يعتمد التقرير ويختمه</span></div>
+  <div><b class="g">A · B · C</b><span>درجة الأدلة مع كل قيمة</span></div>
   <div><b class="g">وسطاء مرخّصون</b><span>مطابَقون مع سجل الوسطاء</span></div>
 </div></div>
 
@@ -89,18 +100,18 @@
   <h2 class="h2">كل ما تحتاجه <span class="g">قبل القرار</span></h2>
   <p class="sub">ثلاث خدمات في تطبيق واحد، بالعربي والإنجليزي.</p>
   <div class="cards">
-    <div class="card"><h3>تثمين</h3><p>القيمة السوقية مع درجة الأدلة، والصفقات المشابهة، والمعروض، والإيجار والعائد، وتقرير مختصر أو تفصيلي أو معتمد.</p><div class="crop"><div class="phone"><img src="assets/screens/15-working.png" alt=""></div></div></div>
-    <div class="card"><h3>طلب عقار</h3><p>اكتب ما تبحث عنه مرة واحدة؛ تصلك عروض من وسطاء مرخّصين في مناطقك، تقارنها وتحادثهم وتحجز المعاينة.</p><div class="crop"><div class="phone"><img src="assets/screens/36-offers.png" alt=""></div></div></div>
-    <div class="card"><h3>اسأل الخبير</h3><p>اسأل عن أي منطقة في قطر؛ يجيبك الخبير من الصفقات وعقود الإيجار الموثّقة، بالأرقام ومصادرها.</p><div class="crop"><div class="phone"><img src="assets/screens/52-expert-answer.png" alt=""></div></div></div>
+    <div class="card"><h3>تثمين</h3><p>القيمة السوقية مع درجة الأدلة، والصفقات المشابهة، والمعروض، والإيجار والعائد، وتقرير PDF مختصر أو تفصيلي.</p><div class="crop"><img class="shot" src="assets/screens/result.webp" alt="نتيجة التثمين مع درجة الأدلة"></div></div>
+    <div class="card"><h3>طلب عقار</h3><p>اكتب ما تبحث عنه مرة واحدة؛ تصلك عروض من وسطاء مرخّصين في مناطقك، تقارنها وتحادثهم وتحجز المعاينة.</p><div class="crop"><img class="shot" src="assets/screens/offers.webp" alt="عروض الوسطاء على طلبك"></div></div>
+    <div class="card"><h3>اسأل الخبير</h3><p>اسأل عن أي منطقة في قطر؛ يجيبك الخبير من الصفقات وعقود الإيجار الموثّقة، بالأرقام ومصادرها.</p><div class="crop"><img class="shot" src="assets/screens/expert.webp" alt="إجابة الخبير بالأرقام"></div></div>
   </div>
 </div></section>
 
 <section class="steps" id="how"><div class="wrap">
   <h2 class="h2">كيف يعمل</h2><p class="sub">من رقم القسيمة إلى القرار في ثلاث خطوات.</p>
   <div class="st">
-    <div><i>١</i><b>أدخل العقار</b><p>برقم القسيمة أو العنوان الوطني أو المنطقة، فنقرأ بياناته الرسمية من GIS قطر.</p></div>
-    <div><i>٢</i><b>نحلّل السوق</b><p>نقارن بصفقات البيع المسجلة والمعروض الحالي، ونعطيك القيمة ودرجة الثقة فيها.</p></div>
-    <div><i>٣</i><b>قرّر بثقة</b><p>نزّل تقريرك، أو اطلب تقريراً معتمداً بختم مثمّن مرخّص، أو اطلب عقاراً مثله من الوسطاء.</p></div>
+    <div><i>1</i><b>أدخل العقار</b><p>برقم القسيمة أو العنوان الوطني أو المنطقة، فنقرأ بياناته الرسمية من GIS قطر.</p></div>
+    <div><i>2</i><b>نحلّل السوق</b><p>نقارن بصفقات البيع المسجلة والمعروض الحالي، ونعطيك القيمة ودرجة الثقة فيها.</p></div>
+    <div><i>3</i><b>قرّر بثقة</b><p>نزّل تقريرك PDF، أو اطلب عقاراً مثله من وسطاء مرخّصين.</p></div>
   </div>
 </div></section>
 
